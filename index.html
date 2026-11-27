@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARDEL | Moda que define tu estilo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul-rey: #082599;
+      --azul-medio: #3b63d1;
+      --azul-claro: #7d9cf5;
+      --azul-electrico: #0066FF;
+      --negro: #101820;
+      --gris: #6B7280;
+      --blanco: #FFFFFF;
+      --fondo-pagina: #eef2fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--fondo-pagina);
+      color: var(--negro);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mardel-header {
+      background: linear-gradient(90deg, var(--azul-rey) 0%, var(--azul-medio) 55%, var(--azul-claro) 100%);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      color: var(--blanco);
+      box-shadow: 0 4px 12px rgba(8, 37, 153, 0.2);
+    }
+    .logo-box {
+      background-color: var(--blanco);
+      padding: 0.5rem;
+      border-radius: 6px;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .header-center { text-align: center; flex: 1; min-width: 220px; }
+    .brand-heading { font-size: 2.4rem; font-weight: 800; letter-spacing: 2px; color: var(--blanco); }
+    .brand-tagline { font-size: 1rem; font-weight: 600; color: #f1f5f9; margin-top: 0.2rem; }
+    .header-right { display: flex; flex-direction: column; gap: 0.85rem; align-items: flex-end; }
+    .nav-and-cart { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .pill-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-pill:hover, .nav-pill.active { background: var(--blanco); color: var(--azul-rey); }
+    .cart-circle-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blanco);
+      color: var(--azul-rey);
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--azul-electrico);
+      color: var(--blanco);
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-bar {
+      background: var(--blanco);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 380px;
+    }
+    .search-bar input { border: none; outline: none; width: 100%; font-family: inherit; font-size: 0.9rem; }
+    .main-container { max-width: 1200px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+    .vista { display: none; }
+    .vista.active { display: block; }
+    .section-banner-title { text-align: center; font-size: 1.65rem; font-weight: 800; margin-bottom: 1.5rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .product-card {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 14px rgba(16, 24, 32, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; cursor: pointer; background: #f1f5f9; }
+    .product-title { font-size: 1rem; font-weight: 700; margin-top: 0.75rem; }
+    .product-price { font-size: 0.95rem; font-weight: 600; color: var(--gris); margin: 0.25rem 0 0.85rem; }
+    .card-actions { display: flex; gap: 0.5rem; }
+    .btn-azul {
+      background-color: var(--azul-rey);
+      color: var(--blanco);
+      border: none;
+      border-radius: 6px;
+      padding: 0.55rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+    .btn-borde {
+      background: var(--blanco);
+      color: var(--azul-rey);
+      border: 1px solid var(--azul-rey);
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .detalle-card, .info-box, .resumen-box, .pedido-item {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(16, 24, 32, 0.08);
+    }
+    .detalle-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .detalle-card img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; }
+    .btn-volver { background: none; border: none; color: var(--azul-rey); font-weight: 700; cursor: pointer; margin-bottom: 1rem; font-family: inherit; }
+    .tallas-selector { display: flex; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+    .talla-btn { padding: 0.5rem 0.9rem; border: 1px solid #cbd5e1; background: var(--blanco); border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .talla-btn.selected { background: var(--azul-rey); color: var(--blanco); border-color: var(--azul-rey); }
+    .checkout-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+    @media (max-width: 850px) { .checkout-layout { grid-template-columns: 1fr; } }
+    .pedido-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.85rem; }
+    .pedido-item img { width: 68px; height: 82px; object-fit: cover; border-radius: 6px; }
+    .pedido-item-info { flex: 1; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+    .qty-controls button { width: 26px; height: 26px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; cursor: pointer; font-weight: 700; }
+    .resumen-linea { display: flex; justify-content: space-between; margin-bottom: 0.85rem; }
+    .total-linea { font-size: 1.15rem; font-weight: 800; margin-top: 0.85rem; }
+    .btn-pagar { width: 100%; background: #0077ff; color: var(--blanco); border: none; border-radius: 8px; padding: 0.85rem; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; margin: 1rem 0; }
+    .cupon-box { display: flex; gap: 0.5rem; }
+    .cupon-box input, .cliente-form input, .cliente-form textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; }
+    .btn-cupon { background: var(--azul-rey); color: var(--blanco); border: none; border-radius: 6px; padding: 0 0.9rem; font-weight: 600; cursor: pointer; }
+    .cliente-form { display: flex; flex-direction: column; gap: 0.9rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .cliente-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; }
+    .valores-grid, .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .valor-card { background: var(--fondo-pagina); padding: 1.25rem; border-radius: 10px; }
+    .mardel-footer { background: var(--azul-rey); color: var(--blanco); text-align: center; padding: 1.25rem; font-size: 0.85rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header class="mardel-header">
+    <div class="logo-box" onclick="cambiarVista('inicio')">
+      <img id="logo-mardel-img" src="img/Logo MARDEL.png" alt="Logotipo MARDEL" />
+    </div>
+
+    <div class="header-center">
+      <h1 class="brand-heading">MARDEL</h1>
+      <p class="brand-tagline">Moda que define tu estilo</p>
+    </div>
+
+    <div class="header-right">
+      <div class="nav-and-cart">
+        <nav class="pill-nav">
+          <button type="button" class="nav-pill active" data-vista="inicio" onclick="cambiarVista('inicio')">🏠 Inicio</button>
+          <button type="button" class="nav-pill" data-vista="mujer" onclick="cambiarVista('mujer')">👤 Mujer</button>
+          <button type="button" class="nav-pill" data-vista="hombre" onclick="cambiarVista('hombre')">👤 Hombre</button>
+          <button type="button" class="nav-pill" data-vista="nosotros" onclick="cambiarVista('nosotros')">👤 Nosotros</button>
+          <button type="button" class="nav-pill" data-vista="contacto" onclick="cambiarVista('contacto')">👤 Contacto</button>
+        </nav>
+        <button type="button" class="cart-circle-btn" onclick="cambiarVista('carrito')">
+          🛒 <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+      <div class="search-bar">
+        <span>☰</span>
+        <input type="search" id="input-buscador" placeholder="Buscar Producto" />
+        <span>🔍</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section id="vista-inicio" class="vista active">
+      <div id="grid-inicio" class="cards-grid"></div>
+    </section>
+
+    <section id="vista-mujer" class="vista">
+      <h2 class="section-banner-title">CATÁLOGO MUJER</h2>
+      <div id="grid-mujer" class="cards-grid"></div>
+    </section>
+
+    <section id="vista-hombre" class="vista">
+      <h2 class="section-banner-title">CATÁLOGO HOMBRE</h2>
+      <div id="grid-hombre" class="cards-grid"></div>
+    </section>
+
+    <section id="vista-detalle" class="vista">
+      <button type="button" class="btn-volver" onclick="volverAtras()">← Volver al catálogo</button>
+      <div id="detalle-contenedor" class="detalle-card"></div>
+    </section>
+
+    <section id="vista-carrito" class="vista">
+      <div class="checkout-layout">
+        <div>
+          <h2 class="section-banner-title" style="text-align:left;">Revisión de Pedido</h2>
+          <div id="lista-pedido"></div>
+
+          <h2 class="section-banner-title" style="text-align:left;margin-top:2rem;">Datos del Cliente</h2>
+          <form id="form-cliente" class="cliente-form info-box">
+            <div class="form-row">
+              <label>Nombre completo <input type="text" id="cli-nombre" required placeholder="Ej. Marcela Delgadillo" /></label>
+              <label>Correo electrónico <input type="email" id="cli-email" required placeholder="correo@ejemplo.com" /></label>
+            </div>
+            <div class="form-row">
+              <label>Número de teléfono <input type="tel" id="cli-telefono" required placeholder="300 123 4567" /></label>
+              <label>Ciudad <input type="text" id="cli-ciudad" required placeholder="Neiva / Bogotá" /></label>
+            </div>
+            <div class="form-row">
+              <label>Dirección de envío <input type="text" id="cli-direccion" required placeholder="Calle 10 # 15 - 20" /></label>
+              <label>País <input type="text" id="cli-pais" value="Colombia" required /></label>
+            </div>
+            <p id="alerta-checkout" style="font-weight:700;color:#082599;"></p>
+          </form>
+        </div>
+
+        <aside class="resumen-box">
+          <h2 style="margin-bottom:1rem;">Resumen de Compra</h2>
+          <div class="resumen-linea"><span>Subtotal</span><span id="res-subtotal">$0 COP</span></div>
+          <div class="resumen-linea"><span>Envío nacional</span><span id="res-envio">$0 COP</span></div>
+          <hr />
+          <div class="resumen-linea total-linea"><span>Total Estimado</span><span id="res-total">$0 COP</span></div>
+          <button type="submit" form="form-cliente" class="btn-pagar">Proceder al Pago</button>
+          <div class="cupon-box">
+            <input type="text" id="input-cupon" placeholder="Código (MARDEL10)" />
+            <button type="button" class="btn-cupon" onclick="aplicarCupon()">Aplicar</button>
+          </div>
+          <p style="text-align:center;margin-top:1rem;font-size:0.8rem;font-weight:700;color:#082599;">🔒 COMPRA SEGURA MARDEL</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vista-nosotros" class="vista">
+      <div class="info-box">
+        <h2 class="section-banner-title">SOBRE MARDEL</h2>
+        <p style="text-align:center;color:#6B7280;"><strong>MARDEL – Moda que define tu estilo</strong> es una tienda virtual colombiana de moda femenina y masculina.</p>
+        <div class="valores-grid">
+          <div class="valor-card"><h3>Elegancia</h3><p>Prendas modernas y versátiles para distintas ocasiones.</p></div>
+          <div class="valor-card"><h3>Calidad</h3><p>Diseños cuidados en telas y acabados.</p></div>
+          <div class="valor-card"><h3>Estilo</h3><p>Propuesta auténtica para mujer y hombre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vista-contacto" class="vista">
+      <div class="info-box">
+        <h2 class="section-banner-title">CONTÁCTANOS</h2>
+        <div class="contacto-grid">
+          <div>
+            <p><strong>Ubicación:</strong> Colombia</p>
+            <p style="margin-top:0.5rem;"><strong>Correo:</strong> atencion@mardelmoda.com</p>
+            <p style="margin-top:0.5rem;"><strong>Teléfono:</strong> +57 300 000 0000</p>
+          </div>
+          <form class="cliente-form" onsubmit="enviarContacto(event)">
+            <label>Nombre <input type="text" required placeholder="Tu nombre" /></label>
+            <label>Correo <input type="email" required placeholder="correo@ejemplo.com" /></label>
+            <label>Mensaje <textarea rows="3" required placeholder="Escribe tu mensaje..."></textarea></label>
+            <button type="submit" class="btn-azul">Enviar mensaje</button>
+            <p id="msg-contacto" style="font-weight:700;color:#082599;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mardel-footer">
+    <p><strong>MARDEL</strong> – Moda que define tu estilo </p>
+  </footer>
+
+  <script>
+    const catalogoProductos = [
+      { id: 1, destacado: true, categoria: "hombre", nombre: "Bermuda Hombre", precio: 89900, tallas: ["28", "30", "32", "34"], descripcion: "Bermuda casual masculina de ajuste cómodo y estilo moderno.", imagen: "img/hombre.img/Bermuda - hombre.jpeg" },
+      { id: 2, destacado: false, categoria: "hombre", nombre: "Buso Hombre", precio: 119900, tallas: ["S", "M", "L", "XL"], descripcion: "Buso urbano para hombre con diseño versátil.", imagen: "img/hombre.img/Buso - hombre.jpeg" },
+      { id: 3, destacado: false, categoria: "hombre", nombre: "Camibuso Hombre", precio: 94900, tallas: ["S", "M", "L", "XL"], descripcion: "Camibuso casual con estilo fresco.", imagen: "img/hombre.img/Camibuso - hombre.jpeg" },
+      { id: 4, destacado: true, categoria: "hombre", nombre: "Camisa Manga Corta Hombre", precio: 74900, tallas: ["S", "M", "L", "XL"], descripcion: "Camisa manga corta ligera para uso diario.", imagen: "img/hombre.img/Camisa manga corta - hombre.jpeg" },
+      { id: 5, destacado: false, categoria: "hombre", nombre: "Camisa Manga Larga Hombre", precio: 98900, tallas: ["S", "M", "L", "XL"], descripcion: "Camisa manga larga de corte actual.", imagen: "img/hombre.img/Camisa manga larga - hombre.jpeg" },
+      { id: 6, destacado: false, categoria: "hombre", nombre: "Pantalón Azul Hombre", precio: 129900, tallas: ["28", "30", "32", "34"], descripcion: "Pantalón azul de corte versátil.", imagen: "img/hombre.img/Pantalon azul - hombre.jpeg" },
+      { id: 7, destacado: false, categoria: "hombre", nombre: "Pantalón Negro Hombre", precio: 129900, tallas: ["28", "30", "32", "34"], descripcion: "Pantalón negro clásico y combinable.", imagen: "img/hombre.img/Pantalon negro - hombre.jpeg" },
+      { id: 8, destacado: true, categoria: "mujer", nombre: "Bermuda Mujer", precio: 84900, tallas: ["S", "M", "L"], descripcion: "Bermuda femenina moderna y cómoda.", imagen: "img/mujer.img/Bermuda - mujer.jpeg" },
+      { id: 9, destacado: false, categoria: "mujer", nombre: "Body Mujer", precio: 69900, tallas: ["S", "M", "L"], descripcion: "Body ajustado de silueta estilizada.", imagen: "img/mujer.img/Bodys - mujer.jpeg" },
+      { id: 10, destacado: false, categoria: "mujer", nombre: "Bota Recta Mujer", precio: 149900, tallas: ["6", "8", "10", "12"], descripcion: "Pantalón bota recta elegante y versátil.", imagen: "img/mujer.img/Bota recta - mujer.jpeg" },
+      { id: 11, destacado: true, categoria: "mujer", nombre: "Braga Mujer", precio: 154900, tallas: ["S", "M", "L"], descripcion: "Braga femenina de diseño práctico y moderno.", imagen: "img/mujer.img/Bradga - mujer.jpeg" },
+      { id: 12, destacado: false, categoria: "mujer", nombre: "Pantalón Flecos Mujer", precio: 159900, tallas: ["6", "8", "10", "12"], descripcion: "Pantalón con detalle de flecos.", imagen: "img/mujer.img/pantalon flecos - mujer.jpeg" },
+      { id: 13, destacado: false, categoria: "mujer", nombre: "Jean Skinny Mujer", precio: 139900, tallas: ["6", "8", "10", "12"], descripcion: "Jean corte skinny cómodo y adaptable.", imagen: "img/mujer.img/Skinny - mujer.jpeg" },
+      { id: 14, destacado: false, categoria: "mujer", nombre: "Vestido Mujer", precio: 134900, tallas: ["S", "M", "L"], descripcion: "Vestido femenino versátil para distintas ocasiones.", imagen: "img/mujer.img/Vestido - mujer.jpeg" }
+    ];
+
+    function configurarImagenInteligente(imgEl, rutaBase) {
+      const sinExt = rutaBase.replace(/\.(png|jpe?g)$/i, "");
+      const variantes = [
+        rutaBase,
+        `${sinExt}.jpg`,
+        `${sinExt}.jpeg`,
+        `${sinExt}.png`,
+        rutaBase.replace(/ /g, "%20")
+      ];
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < variantes.length) {
+          imgEl.src = variantes[idx];
+        } else {
+          console.warn("No se encontró imagen para:", rutaBase);
+        }
+      };
+      imgEl.src = variantes[0];
+    }
+
+    const logoImg = document.getElementById("logo-mardel-img");
+    configurarImagenInteligente(logoImg, "img/Logo MARDEL.png");
+
+    let carrito = [];
+    let vistaAnterior = "inicio";
+    let vistaActual = "inicio";
+    let tallaSeleccionadaDetalle = "M";
+    let descuentoActivo = false;
+
+    function formatoCOP(valor) {
+      return `$${valor.toLocaleString("es-CO")} COP`;
+    }
+
+    function cambiarVista(nombreVista) {
+      vistaAnterior = vistaActual;
+      vistaActual = nombreVista;
+      document.querySelectorAll(".vista").forEach((sec) => sec.classList.remove("active"));
+      const destino = document.getElementById(`vista-${nombreVista}`);
+      if (destino) destino.classList.add("active");
+      document.querySelectorAll(".nav-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.vista === nombreVista);
+      });
+      if (nombreVista === "carrito") renderCarrito();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function volverAtras() {
+      cambiarVista(vistaAnterior === "detalle" ? "inicio" : vistaAnterior);
+    }
+
+    function crearTarjetaProducto(prod) {
+      const card = document.createElement("article");
+      card.className = "product-card";
+      const img = document.createElement("img");
+      img.alt = prod.nombre;
+      img.onclick = () => verDetalle(prod.id);
+      configurarImagenInteligente(img, prod.imagen);
+
+      const info = document.createElement("div");
+      info.innerHTML = `
+        <h3 class="product-title">${prod.nombre}</h3>
+        <p class="product-price">${formatoCOP(prod.precio)}</p>
+        <div class="card-actions">
+          <button type="button" class="btn-borde" onclick="verDetalle(${prod.id})">Ver Detalles</button>
+          <button type="button" class="btn-azul" onclick="agregarRapido(${prod.id})">Agregar</button>
+        </div>
+      `;
+      card.appendChild(img);
+      card.appendChild(info);
+      return card;
+    }
+
+    function renderGrillas(filtro = "") {
+      const term = filtro.trim().toLowerCase();
+      const filtrados = catalogoProductos.filter((p) => p.nombre.toLowerCase().includes(term));
+      const gridInicio = document.getElementById("grid-inicio");
+      const gridMujer = document.getElementById("grid-mujer");
+      const gridHombre = document.getElementById("grid-hombre");
+      gridInicio.innerHTML = "";
+      gridMujer.innerHTML = "";
+      gridHombre.innerHTML = "";
+      (term ? filtrados : filtrados.filter((p) => p.destacado)).forEach((p) => gridInicio.appendChild(crearTarjetaProducto(p)));
+      filtrados.filter((p) => p.categoria === "mujer").forEach((p) => gridMujer.appendChild(crearTarjetaProducto(p)));
+      filtrados.filter((p) => p.categoria === "hombre").forEach((p) => gridHombre.appendChild(crearTarjetaProducto(p)));
+    }
+
+    function verDetalle(id) {
+      const prod = catalogoProductos.find((p) => p.id === id);
+      if (!prod) return;
+      tallaSeleccionadaDetalle = prod.tallas[0];
+      const cont = document.getElementById("detalle-contenedor");
+      cont.innerHTML = `
+        <img id="img-detalle-prod" alt="${prod.nombre}" />
+        <div>
+          <h2>${prod.nombre}</h2>
+          <p style="font-size:1.25rem;font-weight:800;color:#082599;margin:0.75rem 0;">${formatoCOP(prod.precio)}</p>
+          <p style="color:#6B7280;">${prod.descripcion}</p>
+          <p style="font-weight:700;margin-top:1rem;">Talla:</p>
+          <div class="tallas-selector" id="grupo-tallas">
+            ${prod.tallas.map((t, i) => `<button type="button" class="talla-btn ${i === 0 ? "selected" : ""}" onclick="seleccionarTalla(this, '${t}')">${t}</button>`).join("")}
+          </div>
+          <button type="button" class="btn-azul" style="padding:0.8rem 1.4rem;" onclick="agregarConTalla(${prod.id})">Agregar al carrito</button>
+        </div>
+      `;
+      configurarImagenInteligente(document.getElementById("img-detalle-prod"), prod.imagen);
+      cambiarVista("detalle");
+    }
+
+    function seleccionarTalla(btn, talla) {
+      tallaSeleccionadaDetalle = talla;
+      document.querySelectorAll("#grupo-tallas .talla-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function agregarRapido(id) {
+      const prod = catalogoProductos.find((p) => p.id === id);
+      if (prod) agregarItemCarrito(prod, prod.tallas[0]);
+    }
+
+    function agregarConTalla(id) {
+      const prod = catalogoProductos.find((p) => p.id === id);
+      if (prod) {
+        agregarItemCarrito(prod, tallaSeleccionadaDetalle);
+        cambiarVista("carrito");
+      }
+    }
+
+    function agregarItemCarrito(prod, talla) {
+      const existente = carrito.find((item) => item.id === prod.id && item.talla === talla);
+      if (existente) existente.cantidad += 1;
+      else carrito.push({ ...prod, talla, cantidad: 1 });
+      actualizarContadorCarrito();
+    }
+
+    function actualizarContadorCarrito() {
+      document.getElementById("cart-badge").textContent = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+    }
+
+    function renderCarrito() {
+      const lista = document.getElementById("lista-pedido");
+      lista.innerHTML = "";
+      if (carrito.length === 0) {
+        lista.innerHTML = `<div class="info-box"><p>Tu carrito está vacío.</p></div>`;
+      }
+      let subtotal = 0;
+      carrito.forEach((item, index) => {
+        subtotal += item.precio * item.cantidad;
+        const div = document.createElement("div");
+        div.className = "pedido-item";
+        div.innerHTML = `
+          <img src="${item.imagen}" alt="${item.nombre}" />
+          <div class="pedido-item-info">
+            <strong>${item.nombre}</strong>
+            <p style="font-size:0.82rem;color:#6B7280;">Talla: ${item.talla}</p>
+            <div class="qty-controls">
+              <button type="button" onclick="cambiarCantidad(${index}, -1)">-</button>
+              <span>${item.cantidad}</span>
+              <button type="button" onclick="cambiarCantidad(${index}, 1)">+</button>
+            </div>
+          </div>
+          <div>
+            <button type="button" style="background:none;border:none;color:#6B7280;cursor:pointer;" onclick="eliminarItem(${index})">Eliminar</button>
+            <p style="font-weight:700;margin-top:0.5rem;">${formatoCOP(item.precio * item.cantidad)}</p>
+          </div>
+        `;
+        lista.appendChild(div);
+      });
+      if (descuentoActivo) subtotal = Math.round(subtotal * 0.9);
+      const envio = carrito.length > 0 ? 12000 : 0;
+      document.getElementById("res-subtotal").textContent = formatoCOP(subtotal);
+      document.getElementById("res-envio").textContent = formatoCOP(envio);
+      document.getElementById("res-total").textContent = formatoCOP(subtotal + envio);
+    }
+
+    function cambiarCantidad(index, delta) {
+      carrito[index].cantidad += delta;
+      if (carrito[index].cantidad <= 0) carrito.splice(index, 1);
+      actualizarContadorCarrito();
+      renderCarrito();
+    }
+
+    function eliminarItem(index) {
+      carrito.splice(index, 1);
+      actualizarContadorCarrito();
+      renderCarrito();
+    }
+
+    function aplicarCupon() {
+      const code = document.getElementById("input-cupon").value.trim().toUpperCase();
+      const alerta = document.getElementById("alerta-checkout");
+      if (code === "MARDEL10") {
+        descuentoActivo = true;
+        alerta.textContent = "Cupón MARDEL10 aplicado (10% de descuento).";
+        renderCarrito();
+      } else {
+        alerta.textContent = "Código no válido. Usa MARDEL10.";
+      }
+    }
+
+    document.getElementById("input-buscador").addEventListener("input", (e) => renderGrillas(e.target.value));
+
+    document.getElementById("form-cliente").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const alerta = document.getElementById("alerta-checkout");
+      if (carrito.length === 0) {
+        alerta.textContent = "Agrega al menos una prenda al carrito.";
+        return;
+      }
+      alerta.textContent = `¡Gracias, ${document.getElementById("cli-nombre").value}! Pedido registrado en MARDEL.`;
+      carrito = [];
+      descuentoActivo = false;
+      actualizarContadorCarrito();
+      renderCarrito();
+      e.target.reset();
+    });
+
+    function enviarContacto(e) {
+      e.preventDefault();
+      document.getElementById("msg-contacto").textContent = "Mensaje enviado al equipo de MARDEL.";
+      e.target.reset();
+    }
+
+    renderGrillas();
+  </script>
+</body>
+</html>
+
